@@ -10,6 +10,7 @@ import { catalog } from '../lib/catalog';
 import { prisma } from '../lib/db';
 import { logger } from '../lib/logger';
 import { getUser, hashSession, sessionCookie } from '../lib/session';
+import { redactLogFields } from "../pravah-redaction";
 
 const signupInput = z.object({
   name: z.string().trim().min(1).max(100),
@@ -86,7 +87,7 @@ export async function checkout(formData: FormData) {
     },
   });
 
-  logger.info('Checkout completed', { orderId: order.id, phone: user.phone, address });
+  logger.info('Checkout completed', redactLogFields({ orderId: order.id, phone: user.phone, address }));
   analytics.track('checkout', { email: user.email, phone: user.phone });
   redirect('/orders');
 }
