@@ -1,17 +1,18 @@
 {
+  "scripts": {
+    "dev": "pnpm db:setup && next dev --hostname 127.0.0.1 --port 3001",
+    "build": "prisma generate && next build",
+    "typecheck": "prisma generate && next typegen && tsc --noEmit",
+    "db:setup": "CHECKPOINT_DISABLE=1 RUST_LOG=info prisma db push",
+    "db:seed": "pnpm db:setup && node prisma/seed.mjs",
+    "test": "node --test ./*.test.mjs"
+  },
   "name": "chaicart",
   "private": true,
   "engines": {
     "node": ">=20.19.0"
   },
   "packageManager": "pnpm@10.28.2",
-  "scripts": {
-    "dev": "pnpm db:setup && next dev --hostname 127.0.0.1 --port 3001",
-    "build": "prisma generate && next build",
-    "typecheck": "prisma generate && next typegen && tsc --noEmit",
-    "db:setup": "CHECKPOINT_DISABLE=1 RUST_LOG=info prisma db push",
-    "db:seed": "pnpm db:setup && node prisma/seed.mjs"
-  },
   "dependencies": {
     "next": "~15.5.12",
     "react": "^19.2.4",
